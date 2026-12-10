@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TMI 모닝 와이어</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..500&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* The split stage: the globe of today's datelines never moves; the reading column scrolls past it. */
+:root {
+  --bg: #ffffff; --paper: #f2f2f2; --why: #e6e6e6; --ink: #0a0a0a; --muted: #666666;
+  --accent: #0a0a0a; --accent-ink: #ffffff; --accent-hover: #333333;
+  --field: #0a0a0a; --field-ink: #ffffff; --field-muted: #a6a6a6;
+  --stage: #0a0a0a; --stage-ink: #f5f5f5; --stage-muted: #9e9e9e; --stage-btn: #222222; --stage-btn-hover: #333333;
+  --g-base: #8c8c8c; --g-glow: #0a0a0a; --g-hi: #ffffff; --g-on: #f5f5f5; --g-dim: #8c8c8c;
+  --up: #d0271d; --down: #1f4fd6;
+  --m: clamp(16px, 2vw, 28px);
+  --pad: clamp(40px, 4.5vw, 72px);
+  --gap: clamp(104px, 11vw, 176px);
+  --s-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --s-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --s-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --s-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+  --s-display: 9.6vw;
+  --f-latin: "Archivo", "Pretendard Variable", "Noto Sans KR", system-ui, sans-serif;
+  --f-ko: "Pretendard Variable", "Noto Sans KR", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--s-body)/1.6 var(--f-ko);
+  word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+p, ul, ol, h1, h2, h3 { margin: 0; }
+ul, ol { list-style: none; padding: 0; }
+a { color: inherit; }
+b { font-weight: 500; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+[id] { scroll-margin-top: 24px; }
+
+/* ---------- buttons, links ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; white-space: nowrap; border: 0; border-radius: 0;
+  background: var(--accent); color: var(--accent-ink); font: 500 var(--s-small)/1 var(--f-ko); text-decoration: none; cursor: pointer;
+  transition: transform 140ms var(--ease-out), background-color 180ms ease; }
+.btn:active { transform: scale(0.97); }
+.btn-stage { background: var(--stage-btn); color: var(--stage-ink); min-height: 44px; padding: 0 16px; }
+.st-t, .dl-a { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 0.06em; text-underline-offset: 0.22em;
+  transition: text-decoration-color 180ms ease; }
+.more, .fig-n, .st-t { padding-block: 3px; } /* Pretendard sets lines tighter; keep these inline links at least 24px tall to tap */
+.more, .fig-n, .foot a { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.2em; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--accent-hover); }
+  .btn-stage:hover { background: var(--stage-btn-hover); }
+  .st-t:hover, .dl-a:hover { text-decoration-color: currentColor; }
+  .nav a:hover { text-decoration-color: currentColor; }
+}
+
+/* category dot: same colour as the globe markers, so it doubles as the legend */
+.cat-dot { display: inline-block; width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--c); margin-right: 0.45em; vertical-align: 0.08em; flex: none; }
+.sec-h .cat-dot { width: 0.24em; height: 0.24em; margin-right: 0.22em; vertical-align: 0.24em; }
+
+/* ---------- the split ---------- */
+.split { display: grid; grid-template-columns: calc(52vw - 72px) minmax(0, 1fr); } /* stage share grows smoothly: ~42% at 700px, ~47% at 1440px */
+.stage { position: sticky; top: var(--m); align-self: start; height: calc(100svh - 2 * var(--m)); margin: var(--m) 0 var(--m) var(--m);
+  background: var(--stage); color: var(--stage-ink); display: flex; flex-direction: column; padding: 14px clamp(16px, 2vw, 28px) clamp(16px, 2vw, 28px); z-index: 1; }
+.nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.nav a { min-height: 44px; display: inline-flex; align-items: center; color: var(--stage-ink); font-size: var(--s-small); font-weight: 500;
+  text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.3em; transition: text-decoration-color 180ms ease; }
+.nav a .n { color: var(--stage-muted); font-weight: 400; margin-left: 0.4em; }
+.orb { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
+.orb canvas { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); display: block; cursor: pointer; touch-action: manipulation; }
+.no-gl .orb { visibility: hidden; }
+.dateline { max-width: calc(100% - 10vw); min-height: 9.5em; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
+.dl-where { font-size: var(--s-small); color: var(--stage-muted); }
+.dl-where .dl-cat { color: var(--stage-ink); font-weight: 500; }
+.dl-title { font: 500 var(--s-lead)/1.35 var(--f-ko); }
+.dl-src { font-size: var(--s-small); color: var(--stage-muted); }
+.dl-ctl { display: flex; gap: 6px; margin-top: 10px; }
+.stage :focus-visible { outline-color: var(--stage-ink); }
+.dateline.swap > * { animation: swap 420ms var(--ease-out) both; }
+.dateline.swap > :nth-child(2) { animation-delay: 50ms; }
+@keyframes swap { from { opacity: 0; transform: translateY(8px); } }
+
+.col { min-width: 0; padding: 0 calc(var(--m) + 28px) 0 var(--pad); position: relative; z-index: 2; }
+
+/* ---------- hero ---------- */
+.hero { position: relative; min-height: 100svh; }
+.hero-meta { position: absolute; top: var(--m); right: 0; min-height: 44px; display: flex; align-items: center; font-size: var(--s-small); color: var(--muted); }
+.say { position: absolute; top: 38%; left: 0; right: 0; margin-inline: auto; width: min(100%, 21em); font-size: var(--s-lead); }
+.say-date { font: 500 var(--s-lead)/1.35 var(--f-ko); }
+.say-line { font: 400 var(--s-lead)/1.45 var(--f-ko); margin-top: 6px; }
+.say-eds { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 10px; font-size: var(--s-small); color: var(--muted); }
+.say-eds > * { padding-block: 3px; }
+.say-eds b { color: var(--ink); font-weight: 700; }
+.say-eds a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.2em; }
+.say-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 32px; }
+.say-act p { font-size: var(--s-small); color: var(--muted); }
+.mark { position: absolute; bottom: 40px; left: calc(-10vw - var(--pad)); right: 0; margin: 0; white-space: nowrap;
+  font: 400 var(--s-display)/0.8 var(--f-latin); font-stretch: 100%; letter-spacing: -0.04em; color: var(--ink); transform-origin: 10vw 100%; }
+.mark > span { display: inline-block; clip-path: inset(-40% -2% -40% 10vw); }
+.mark::after { content: "morning wire" / ""; position: absolute; left: 0; top: 0; color: var(--stage-ink); clip-path: inset(-40% calc(100% - 10vw) -40% 0); pointer-events: none; }
+
+/* ---------- sections ---------- */
+.sec { padding-top: var(--gap); }
+.sec-h { font: 500 var(--s-head)/1.05 var(--f-ko); letter-spacing: -0.025em; }
+.sec-note { margin-top: 14px; font-size: var(--s-small); color: var(--muted); }
+.st-t { font-weight: 500; }
+.st-sum { margin-top: 8px; }
+.st-why { margin-top: 12px; padding: 12px 14px; background: var(--why); }
+.st-why b { display: block; font-size: var(--s-small); font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.st-meta, .st-more { margin-top: 8px; font-size: var(--s-small); color: var(--muted); }
+.st-meta b { color: var(--ink); }
+.st-more a { color: var(--ink); }
+.st-when { flex: none; font-size: var(--s-small); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
+
+/* market ledger, aligned on the decimal point */
+.ledger-head { margin-bottom: 40px; }
+.figs { display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); row-gap: 20px; }
+.fig { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; }
+.fig-w, .fig-d { font: 400 var(--s-head)/1 var(--f-latin); font-stretch: 87.5%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; }
+.fig-w { text-align: right; }
+.fig-c { padding-left: 24px; }
+.fig-n { font-weight: 500; }
+.fig-c .up, .fig-c .down { font-variant-numeric: tabular-nums; margin-left: 4px; font-weight: 500; }
+.up { color: var(--up); } .down { color: var(--down); }
+.asof { display: block; font-size: var(--s-small); color: var(--muted); }
+
+/* AI: the active list; the row in the reading line is the one the globe shows */
+.act .sec-note { margin-bottom: 40px; }
+.act-row { margin: 0 -20px; padding: 20px; transition: background-color 240ms ease; }
+.act-row .st-t { font-size: var(--s-lead); line-height: 1.35; }
+.story.is-on { background: var(--paper); }
+
+/* Robotics: the giant word over filled bars */
+.giant { container-type: inline-size; padding-top: calc(var(--gap) + 32px); }
+.giant-w { font: 400 var(--s-display)/0.8 var(--f-latin); letter-spacing: -0.045em; margin-left: -0.04em; }
+.giant .sec-note { margin: 22px 0 20px; }
+.bars { display: grid; gap: 6px; }
+.bar { background: var(--paper); }
+.bar summary { min-height: 56px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 20px; cursor: pointer; list-style: none; }
+.bar summary::-webkit-details-marker { display: none; }
+.bar-x { flex: none; font: 400 var(--s-lead)/1 var(--f-latin); transition: transform 240ms var(--ease-out); }
+.bar[open] .bar-x { transform: rotate(45deg); }
+.bar-body { padding: 0 18px 22px; }
+.bar.is-on { background: var(--paper); }
+
+/* World: one printed wire sheet with cut edges */
+.sheet { max-width: 640px; margin-inline: auto; background: var(--paper); padding: 64px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 8a12 8 0 0 1 24 0z'/%3E%3C/svg%3E") top left / 24px 8px repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 0a12 8 0 0 0 24 0z'/%3E%3C/svg%3E") bottom left / 24px 8px repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1' preserveAspectRatio='none'%3E%3Crect width='1' height='1'/%3E%3C/svg%3E") center / 100% calc(100% - 15px) no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 8a12 8 0 0 1 24 0z'/%3E%3C/svg%3E") top left / 24px 8px repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 0a12 8 0 0 0 24 0z'/%3E%3C/svg%3E") bottom left / 24px 8px repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1' preserveAspectRatio='none'%3E%3Crect width='1' height='1'/%3E%3C/svg%3E") center / 100% calc(100% - 15px) no-repeat; }
+.sheet > .sec-h, .sheet > .sec-note, .sheet-end, .grp-h { text-align: center; }
+.grp { margin-top: 56px; }
+.grp-h { font: 500 var(--s-lead)/1.3 var(--f-ko); margin-bottom: 8px; }
+.sh-item { margin: 0 -16px; padding: 16px; transition: background-color 240ms ease; }
+.sheet .story.is-on { background: var(--bg); }
+.sheet .st-meta, .sheet .st-when { color: var(--muted); }
+.sheet-end { margin-top: 56px; font-size: var(--s-small); color: var(--muted); }
+
+/* Economy: two-ended rows in a narrow column, grouped by where the story happened */
+.ends-col { max-width: 600px; }
+.end-grp { margin-top: 40px; }
+.end-g { color: var(--muted); margin-bottom: 4px; }
+.end-row { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; column-gap: 10px; align-items: baseline; margin: 0 -14px; padding: 10px 14px; transition: background-color 240ms ease; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); align-self: start; margin-top: 0.62em; justify-self: center; }
+.end-row.is-top .dot { background: var(--accent); }
+.end-main .st-sum { margin-top: 4px; }
+
+/* ---------- footer: the split ends, the name returns ---------- */
+.foot { background: var(--field); color: var(--field-ink); margin-top: var(--gap); min-height: 86svh; padding: var(--m); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto auto; }
+.foot-top { display: flex; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; align-items: flex-start; }
+.foot-nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.foot-nav a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 500; }
+.foot-nav a .n { margin-left: 0.35em; font-weight: 400; color: var(--field-muted); }
+.foot-places { grid-row: 2; align-self: center; max-width: 64em; padding: 56px 0 0; }
+.fp-l { font-size: var(--s-small); color: var(--field-muted); margin-bottom: 10px; }
+.fp + .fp { margin-top: 40px; }
+/* 지난 판 달력: 판이 있는 날만 흰 숫자 링크, 나머지는 흐리게, 오늘은 테두리 */
+.cals { position: relative; width: min(100%, 336px); }
+.cal { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; font-variant-numeric: tabular-nums; }
+.cal + .cal { margin-top: 28px; }
+.cal caption { text-align: left; font-weight: 500; line-height: 44px; white-space: nowrap; }
+.cal th { font-size: var(--s-small); font-weight: 400; color: var(--field-muted); padding-bottom: 4px; }
+.cal td { padding: 0; height: 46px; }
+.cal td > * { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; }
+.cal span { color: #555555; }
+.cal a { color: var(--field-ink); font-weight: 700; text-decoration: none; transition: background-color 160ms ease, color 160ms ease; }
+.cal a:hover { background: var(--field-ink); color: var(--field); }
+.cal b { font-weight: 400; color: var(--field-muted); box-shadow: inset 0 0 0 1px var(--field-muted); }
+.cal-nav { display: none; }
+.js .cal-nav { display: flex; position: absolute; top: 0; right: 0; }
+.cal-nav button { width: 44px; height: 44px; font-size: 22px; color: var(--field-ink); background: none; border: 0; cursor: pointer; }
+.cal-nav button:disabled { color: #444444; cursor: default; }
+.js .cal:not(.on) { display: none; }
+.places { font: 400 var(--s-lead)/1.45 var(--f-ko); }
+.foot-info { max-width: 30em; font-size: var(--s-small); color: var(--field-muted); }
+.foot-info p { margin-bottom: 10px; }
+.foot-info summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; color: var(--field-ink); font-weight: 500; }
+.foot-info li { padding: 2px 0; }
+.foot-mark { grid-row: 3; margin: 32px 0 0 calc(37vw - var(--m)); font: 400 var(--s-display)/0.8 var(--f-latin); letter-spacing: -0.04em; white-space: nowrap; transform-origin: 0 100%; }
+.foot-legal { grid-row: 4; margin: 28px 0 0 calc(37vw - var(--m)); font-size: var(--s-small); color: var(--field-muted); max-width: 46em; }
+.foot :focus-visible { outline-color: var(--field-ink); }
+
+/* ---------- phone and narrow tablet: the globe becomes a pinned band ---------- */
+@media (max-width: 699px) {
+  [id] { scroll-margin-top: 228px; }
+  .split { display: block; }
+  .stage { top: 0; height: auto; margin: 0; padding: 0 var(--m) 10px; display: grid; grid-template-columns: 152px minmax(0, 1fr); grid-template-rows: auto 152px; column-gap: 14px; z-index: 5; }
+  .nav { grid-column: 1 / -1; gap: 0 18px; }
+  .nav a .n { display: none; }
+  .orb canvas { width: 152px; height: 152px; }
+  .dateline { max-width: none; min-height: 0; justify-content: center; gap: 2px; }
+  .dl-where .dl-coord, .dl-src { display: none; }
+  .dl-title { font-size: var(--s-small); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .dl-ctl { margin-top: 6px; }
+  .btn-stage { min-height: 44px; padding: 0 12px; }
+  .col { padding: 0 var(--m); }
+  .hero { min-height: 0; display: flex; flex-direction: column; padding: 28px 0 8px; }
+  .mark { position: static; order: 0; transform-origin: 0 100%; }
+  .mark > span { clip-path: none; }
+  .mark::after { content: none; }
+  .say { position: static; order: 1; width: auto; margin: 28px 0 0; }
+  .hero-meta { position: static; order: 2; margin-top: 20px; min-height: 0; }
+  .act-row, .sh-item { margin: 0 calc(-1 * var(--m)); padding: 18px var(--m); }
+  .fig-c { padding-left: 14px; }
+  .sheet { padding: 40px 28px; margin-inline: -6px; }
+  .end-row { margin: 0 calc(-1 * var(--m)); padding: 12px var(--m); }
+  .foot { min-height: 0; }
+  .foot-mark, .foot-legal { margin-left: 0; }
+}
+@media (max-width: 599px) {
+  .row-top { flex-direction: column; gap: 2px; }
+  .row-top .st-when { order: -1; }
+  .end-row { grid-template-columns: 16px minmax(0, 1fr); }
+  .end-row .st-when { grid-column: 2; }
+}
+
+/* ---------- motion: entrances once, the wordmark carries the scroll ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-r] { opacity: 0; transform: translateY(22px); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-expo), background-color 240ms ease;
+    transition-delay: calc(var(--d, 0) * 80ms), calc(var(--d, 0) * 80ms), 0ms; }
+  .js [data-r].is-in { opacity: 1; transform: none; }
+  .say > *, .hero-meta { animation: rise 900ms var(--ease-expo) both; }
+  .say-line, .say-eds { animation-delay: 90ms; } .say-act { animation-delay: 180ms; } .hero-meta { animation-delay: 260ms; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  @supports (animation-timeline: view()) {
+    .hero { view-timeline: --hero block; }
+    .mark { animation: shrink linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+    @keyframes shrink { to { scale: 0.93; } }
+    .foot-mark { animation: grow linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    @keyframes grow { from { scale: 0.94; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dateline.swap > * { animation: none; }
+  .bar-x, .btn { transition: none; }
+}
+</style>
+<div class="split">
+  <aside class="stage" id="globe" aria-label="오늘 기사가 난 곳">
+    <nav class="nav" aria-label="분야"><a href="#ai"><span class="cat-dot" style="--c:#2f5bd8" aria-hidden="true"></span>AI<span class="n">5</span></a><a href="#robotics"><span class="cat-dot" style="--c:#1c8a55" aria-hidden="true"></span>로보틱스<span class="n">3</span></a><a href="#world"><span class="cat-dot" style="--c:#e9b21b" aria-hidden="true"></span>세계<span class="n">4</span></a><a href="#korea"><span class="cat-dot" style="--c:#7d4cdb" aria-hidden="true"></span>국내<span class="n">4</span></a><a href="#economy"><span class="cat-dot" style="--c:#d8382b" aria-hidden="true"></span>경제<span class="n">5</span></a><a href="#beauty"><span class="cat-dot" style="--c:#d6409a" aria-hidden="true"></span>뷰티<span class="n">3</span></a><a href="#markets">시장</a></nav>
+    <div class="orb"><canvas aria-hidden="true"></canvas></div>
+    <div class="dateline" aria-live="off">
+      <p class="dl-where" style="--c:#2f5bd8"><span class="cat-dot" aria-hidden="true"></span><span class="dl-cat">AI</span> · <span class="dl-place">San Francisco</span><span class="dl-coord"> · 37.77°N 122.42°W</span> · <span class="dl-count">주요 기사 1/12</span></p>
+      <p class="dl-title"><a class="dl-a" href="https://news.google.com/rss/articles/CBMiigFBVV95cUxPU204TnZhek1xSnFWemQ0ZWl3VHFCUERNcGF6ejRHbUtNdVJ4OTZtc1A5QXB5QkswU3dVYnp6TWJjYWZ3NS0wME5xeTlTQjR0blZCbE42OV9YaFVoSUFkazNCcXJLamR3WmRwaE8tVTF5ekNJVmxWcE1SdXAxVEJBRGVZd1Z2WHNJM0E?oc=5" target="_blank" rel="noopener">Anthropic, Claude로 암호 해독하는 사용 금지…미국 정부엔 타원곡선암호 위험 알려</a></p>
+      <p class="dl-src">CBS News</p>
+      <div class="dl-ctl"><button type="button" class="btn btn-stage pause" aria-pressed="false">일시정지</button><button type="button" class="btn btn-stage next">다음 기사</button></div>
+    </div>
+  </aside>
+  <main class="col">
+    <header class="hero" id="top">
+      <p class="hero-meta">12:50 KST 수집 · 최근 8시간 새 기사 410건 중 24개 스토리</p>
+      <div class="say">
+        <p class="say-date">2026년 12월 10일 목요일</p>
+        <p class="say-line">점심에 확인해보는 소식들</p>
+        <p class="say-eds"><a href="https://mrtmi-0315.github.io/morning-wire/2026-12-10-am.html">조간 10:00</a><b aria-current="page">주간 13:00</b><span data-href="https://mrtmi-0315.github.io/morning-wire/2026-12-10-pm.html">석간 18:00</span><a href="#past">지난 판</a></p>
+        <div class="say-act"><a class="btn" href="#markets">오늘 판 읽기</a><p>제목을 누르면 원문으로 이동해요.</p></div>
+      </div>
+      <h1 class="mark"><span>morning wire</span></h1>
+    </header>
+<section class="sec ledger" id="markets" aria-labelledby="h-markets">
+<div class="ledger-head"><h2 class="sec-h" id="h-markets" data-r style="--d:0">시장</h2>
+<p class="sec-note" data-r style="--d:1">Yahoo Finance 기준 · 시각은 각 시장의 현지 시각. 오름은 빨강, 내림은 파랑.</p></div>
+<ol class="figs"><li class="fig" data-r style="--d:1"><span class="fig-w">7,258</span><span class="fig-d">.07</span>
+<p class="fig-c"><a class="fig-n" href="https://finance.yahoo.com/quote/%5EGSPC" target="_blank" rel="noopener">S&amp;P 500</a> <span class="up">+0.01%</span><span class="asof">2026-12-09 16:52 EST</span></p></li><li class="fig" data-r style="--d:2"><span class="fig-w">24,063</span><span class="fig-d">.38</span>
+<p class="fig-c"><a class="fig-n" href="https://finance.yahoo.com/quote/%5EIXIC" target="_blank" rel="noopener">Nasdaq</a> <span class="up">+0.15%</span><span class="asof">2026-12-09 17:15 EST</span></p></li><li class="fig" data-r style="--d:3"><span class="fig-w">5,375</span><span class="fig-d">.98</span>
+<p class="fig-c"><a class="fig-n" href="https://finance.yahoo.com/quote/%5EKS11" target="_blank" rel="noopener">KOSPI</a> <span class="up">+2.19%</span><span class="asof">2026-12-10 12:30 KST</span></p></li><li class="fig" data-r style="--d:4"><span class="fig-w">1,318</span><span class="fig-d">.58</span>
+<p class="fig-c"><a class="fig-n" href="https://finance.yahoo.com/quote/KRW%3DX" target="_blank" rel="noopener">원/달러</a> <span class="up">+0.05%</span><span class="asof">2026-12-10 03:50 GMT</span></p></li><li class="fig" data-r style="--d:4"><span class="fig-w">4</span><span class="fig-d">.94</span>
+<p class="fig-c"><a class="fig-n" href="https://finance.yahoo.com/quote/%5ETNX" target="_blank" rel="noopener">미국 10년물 금리</a> <span class="down">-1.34%</span><span class="asof">2026-12-09 13:59 CST</span></p></li><li class="fig" data-r style="--d:4"><span class="fig-w">81</span><span class="fig-d">.87</span>
+<p class="fig-c"><a class="fig-n" href="https://finance.yahoo.com/quote/CL%3DF" target="_blank" rel="noopener">WTI 유가</a> <span class="down">-0.17%</span><span class="asof">2026-12-09 22:40 EST</span></p></li><li class="fig" data-r style="--d:4"><span class="fig-w">48,886</span><span class="fig-d">.45</span>
+<p class="fig-c"><a class="fig-n" href="https://finance.yahoo.com/quote/BTC-USD" target="_blank" rel="noopener">비트코인</a> <span class="up">+3.13%</span><span class="asof">2026-12-10 03:50 UTC</span></p></li></ol>
+</section>
+<section class="sec act" id="ai" aria-labelledby="h-ai">
+<h2 class="sec-h" id="h-ai" data-r style="--d:0"><span class="cat-dot" style="--c:#2f5bd8" aria-hidden="true"></span>AI</h2>
+<p class="sec-note" data-r style="--d:1">5건 · CBS News, The Guardian, Bloomberg 외 2곳</p>
+<ul class="act-list"><li class="story act-row" data-i="0" id="ai-0" data-r style="--d:2">
+<div class="row-top"><a class="st-t" href="https://news.google.com/rss/articles/CBMiigFBVV95cUxPU204TnZhek1xSnFWemQ0ZWl3VHFCUERNcGF6ejRHbUtNdVJ4OTZtc1A5QXB5QkswU3dVYnp6TWJjYWZ3NS0wME5xeTlTQjR0blZCbE42OV9YaFVoSUFkazNCcXJLamR3WmRwaE8tVTF5ekNJVmxWcE1SdXAxVEJBRGVZd1Z2WHNJM0E?oc=5" target="_blank" rel="noopener">Anthropic, Claude로 암호 해독하는 사용 금지…미국 정부엔 타원곡선암호 위험 알려</a><span class="st-when">10:41</span></div>
+<p class="st-sum">CBS News와 Washington Post는 Anthropic이 Claude를 암호 해독에 쓰지 못하게 막았다고 보도했다. Anthropic은 미국 정부에 타원곡선암호가 깨질 수 있다고 알렸고, 이 공격 비용은 수억~수십억 달러로 제시됐다.</p><p class="st-why"><b>왜 중요한가</b> 보안·암호 관련 작업에 Claude Code를 쓰는 팀은 요청이 차단될 수 있으니 이용 정책 변경 내용을 확인해 둘 필요가 있다.</p><p class="st-more">함께 보도: <a class="more" href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxQdklnNUhnMzVDZTYzSnZlNnQ0QWE0cW5sSGRweUFKRFJGRHFrX29XQllMS0lOckdsdnFiYzViUnlYTjFnMnZaQkVETDJIVkU4bGxCZnVvbGVWS2JQNFFRbzJwakpUZTVhSTRKWWNpVVRDWXBZdlY3UXhUSWMyNzVyS08xbnJocy0wYm40a05rUjNxVnpRZFluTXpzN2w3Y2VOeF9xRzFzam9MZ1k3eVg0RnNWSVRULWJiUGdN?oc=5" target="_blank" rel="noopener">The Washington Post</a>, <a class="more" href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxQVFBPc0h0NWNYYU9nR3JvTGJLRHVkcW94ZktKVThIbXFYc3F4MDRKcEpNcnNEQTZ1b3BXa0x6Mk12MFlJdy1aSE9ZYjg0QjB5WTc0VExBemdpWl9YSjFBZWQ3c3RoeTVZSXlhOTJyTUEwRlB2dHRGWWRJS1owTTFZME54OThXVWh3?oc=5" target="_blank" rel="noopener">조선일보</a>, <a class="more" href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxNN3NJV1hUTkhFWmRheUZDWUdwbVJBQ3RwXzI1alV0RkVERWlRSlk1bjNWTWhEWFFXX1MxZzd3SlJRazJRZ2t2dXB4OGdIWFA0QWVTUGxEUEQ1SGlhZEpqa3BpWEhiRHl5OXIyRFJaZGt5aDU5NzA3TWtZOVFjNWZudTg3eFoxVmQ0cVhNQjFHeGljSmJhZUpyVnkyQ3VnVTZENUNyYkxyam9Yd1lhNVN2Y3RZWlNyNkxmWFh4aVMtTGpNLVRRUXpMU2RJY0FGQXJtQkh5N0h4Y2s?oc=5" target="_blank" rel="noopener">TradingView</a>, <a class="more" href="https://news.google.com/rss/articles/CBMikwFBVV95cUxQQUhuckU1T3ppc3JxQzNjRlJESTJzZVdzbDltZW1KVmJGYXFkOTg4RGRkUmRLZC1nZy12SXhsQWdYOTZnVVBfQVFIVTB1QmhreXJTdmNKVVdObExtMEM0OXk2a0s3TVBBelh0Mzg0OERPa096WnVqOXR2bmNTbklLOGx6SG5seml2MHBtRzVseUdUZEU?oc=5" target="_blank" rel="noopener">Digital Journal</a></p><p class="st-meta"><b>주요 기사</b> · CBS News · 5개 매체 보도 · San Francisco</p></li><li class="story act-row" data-i="1" id="ai-1" data-r style="--d:3">
+<div class="row-top"><a class="st-t" href="https://www.theguardian.com/us-news/2026/dec/09/ai-attacks-unemployment-systems" target="_blank" rel="noopener">미국 17개 주 실업급여 시스템에 AI 악용 공격…최소 7개 주 포털 중단</a><span class="st-when">11:11</span></div>
+<p class="st-sum">AI를 악용한 공격이 미국 최소 17개 주의 실업급여 시스템을 노려 사망자 명의 청구가 급증하고 수급자 정보가 바뀌었다. Guardian은 최소 7개 주가 사이트를 내렸다고, 연합뉴스는 9개 주가 접속 불능이라고 전했다.</p><p class="st-why"><b>왜 중요한가</b> 공공 서비스 대상 공격이 실제 운영 중단으로 이어진 사례여서, 본인 확인·청구 흐름을 둔 국내 서비스도 이상 청구 탐지를 점검할 만하다.</p><p class="st-more">함께 보도: <a class="more" href="https://www.yna.co.kr/view/AKR20261210076751009" target="_blank" rel="noopener">연합뉴스</a>, <a class="more" href="https://www.yna.co.kr/view/AKR20261210076700009" target="_blank" rel="noopener">연합뉴스</a>, <a class="more" href="https://www.bloomberg.com/news/articles/2026-12-10/cyberattacks-disrupt-17-state-unemployment-portals-ap-says" target="_blank" rel="noopener">Bloomberg</a>, <a class="more" href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxNeExOZUYtajRjc2VXbXdESzhmRkZ4S3FUT09OaTgwQXN2RjlJMUtQZHhjLTdmWlAtTHV0ajM0VXhNb1B6ZEVyVmh2UGU4ZzB3RHpLMV8xYnp5MWxOM1NEVDJHdVpUVVF2aWFZeUtrVXNVMUpSMWZpUURhc0ZLa0FYaGxwSTB0Zy1qSHN1S0NmNkVWYXB0azhla1dpVEh2d2NUdGlWWUZJLWtKQTZJSHZjcFJhYWF6MWZ5WWp5MUJkZl_SAdQBQVVfeXFMTUVGbjA1OGx3NmJ1bkMwcHROY3hHN0JxdXhTd2UyUmhSc0cxeGRjcHhacGFrTnNaYUJBUGZDNGdkYWZJa1Y5MXdpVWstajh1RGtFTFNHWUVTdUtUSzFINEx0amlHbEQ0MktkR1pUMVZFZjgyOEFvQW5wdkpHQlYwU1hGYjFCTjVqVEo4amdXZzROWFhCczVTTGlRQ2JvMGJiSDFEMk9DaWMyNmRMRlExaC11d2xleTR6VVNWWXczbDM5RFdfck16cXpwUjE2dE9aU1lMM2Y?oc=5" target="_blank" rel="noopener">KCTV</a></p><p class="st-meta"><b>주요 기사</b> · The Guardian · 4개 매체 보도 · United States</p></li><li class="story act-row" data-i="2" id="ai-2" data-r style="--d:4">
+<div class="row-top"><a class="st-t" href="https://www.bloomberg.com/news/articles/2026-12-09/openai-is-testing-ability-for-ai-tool-to-make-outbound-calls" target="_blank" rel="noopener">OpenAI, AI 에이전트 &#x27;Dots&#x27;가 사용자 대신 전화 거는 기능 시험</a><span class="st-when">07:41</span></div>
+<p class="st-sum">Bloomberg에 따르면 OpenAI가 AI 에이전트 Dots가 사용자를 대신해 외부로 전화를 거는 기능을 시험하고 있다.</p><p class="st-why"><b>왜 중요한가</b> 예약·고객 응대처럼 전화가 필요한 업무를 자동화하는 스타트업은 OpenAI와 직접 경쟁하게 된다.</p><p class="st-meta">Bloomberg · 단일 출처 · San Francisco</p></li><li class="story act-row" data-i="3" id="ai-3" data-r style="--d:4">
+<div class="row-top"><a class="st-t" href="https://zdnet.co.kr/view/?no=20261210114343" target="_blank" rel="noopener">Google Cloud 기업용 Gemini 에이전트, Anthropic·OpenAI 모델도 고를 수 있어</a><span class="st-when">11:44</span></div>
+<p class="st-sum">Google Cloud가 기업용 AI 에이전트에 자체 모델 Gemini뿐 아니라 Anthropic과 OpenAI 모델까지 도입한다. 특정 모델이나 클라우드에 묶이지 않고 업무에 맞는 모델을 고르게 한다는 설명이다.</p><p class="st-meta">ZDNet Korea · 단일 출처</p></li><li class="story act-row" data-i="4" id="ai-4" data-r style="--d:4">
+<div class="row-top"><a class="st-t" href="https://www.aitimes.com/news/articleView.html?idxno=218281" target="_blank" rel="noopener">SK텔레콤, 노타와 &#x27;A.X K2&#x27; 경량화해 허깅페이스 공개</a><span class="st-when">11:48</span></div>
+<p class="st-sum">SK텔레콤이 노타와 독자 파운데이션 모델 A.X K2를 양자화한 &#x27;A.X K2 NVFP4&#x27;를 추가로 경량화하고 GPU 실행을 최적화해 허깅페이스에 공개했다. 이 모델은 &#x27;모두의 AI&#x27; 서비스 에이닷올에 쓰인다.</p><p class="st-meta">AI타임스 · 단일 출처 · Seoul</p></li></ul>
+</section>
+<section class="sec giant" id="robotics" aria-labelledby="h-robotics">
+<h2 class="giant-w" id="h-robotics" lang="en" aria-label="로보틱스" data-r style="--d:0">Robotics</h2>
+<p class="sec-note" data-r style="--d:1"><span class="cat-dot" style="--c:#1c8a55" aria-hidden="true"></span>로보틱스 3건 · The Guardian, AI타임스, Pandaily</p>
+<div class="bars"><details class="story bar" data-i="5" id="robotics-0" open data-r style="--d:2">
+<summary><a class="st-t" href="https://www.theguardian.com/world/2026/dec/10/china-airshow-2026-swarm-drones-uncrewed-stealth-fighters-robot-soldiers-pla-military-might" target="_blank" rel="noopener">중국, 주하이 에어쇼에서 휴머노이드 로봇 병사·군집 드론 공개</a><span class="bar-x" aria-hidden="true">+</span></summary>
+<div class="bar-body"><p class="st-sum">중국이 주하이 에어쇼에서 휴머노이드 로봇 병사와 군집 드론, 무인 스텔스 전투기를 공개했다. Reuters는 로봇 병사의 실전 투입은 수년 뒤일 것이라고 전했다.</p><p class="st-why"><b>왜 중요한가</b> 휴머노이드가 군사용으로 전시되면서 로봇 부품·기술 수출 통제가 강화될 가능성을 국내 로봇 스타트업이 지켜볼 필요가 있다.</p><p class="st-more">함께 보도: <a class="more" href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxNRnNleXp6SnNDUXhqQmVMaHVkMG00TjJwb2JtXzJ6YzRNTDJoakFNMlFnVDVCNmg2TElrU2doSDdEYjE3LTNXdW0tdU1CWUxvUWxGcGR3X19tcjRfN3B1RVQxX3FaNURPaXpxZHRMMEs5S3VZY1RKRzBYMWhzVzNpWGczenNYYTZEbHg2WDFLWHB6bmZvZ2VyeGYwQkRpWUVLZExtUGgzeHh4c0lxZ2x2amVpRnQ2SW5hLWdJ?oc=5" target="_blank" rel="noopener">Reuters</a>, <a class="more" href="https://news.google.com/rss/articles/CBMi0wFBVV95cUxPNU5Qc1JWdmhJUFVjN3ZXV01ES3BDSzFyRkNvN3hHTUNoa3c3NXZXSENQZk16c2tYU0UtWnRKV00xSTBtZHRLUGdhQ2FfU0N6Z0NWa0Mxa3MyUk9ZWDZ3bExCbjVhdTEtLWNKMzI3X3FtX3VuNlp1R1M3dzhQNzhuekdqMzZ1LWxsS2ZVeEh2MXZCWmhJOGIzaVBFSlRnYlhEb3dfbmtZVi04cS1SNGZWUmM3UTJqcmlWYUhZaXpGN3ZPclFzd0w1dmJvOThDRHl1RFJr?oc=5" target="_blank" rel="noopener">The Guardian</a>, <a class="more" href="https://news.google.com/rss/articles/CBMi0wFBVV95cUxPX3pEMGN2SzVFM2lzQmFLUE50X1UycnZTNXZpazIzMFVtcHIwNDNrdmFWQ0FLNHF4SjB1N2RXcFpIWXd6cVRlZm43WG55LWdtcC12bmJlN0cycXRMMnhCcllqdGVna3M2WHNqTWNqR1NWSl94RUszeXQ0TUdxRWc4RHpEY0tpM0NhRkFXN3FMeFpSX0xSRElfODRiQmU4dndUaDZGTTFaXzdnVE5fcTU4VGc0STZDeThtVmk1V28wdEJQWjc5ZFo2dzU2RGNNREl4bUQ4?oc=5" target="_blank" rel="noopener">The Australian</a>, <a class="more" href="https://news.google.com/rss/articles/CBMi0wFBVV95cUxNZVBqWTVHWENEdExFUjFrT1pPdGFTcWVRNnFCRktneGtVX2RKMUQ4T2poQThFSEhaWnd2UDlIMk00Njg1MkVVOHZjQU93S0lETFFEa05WS01vbWdyOHpmenVqTmQ3M25BX0Z0ZzVGVHFlTjhzTFdkdzZIbDk1elFpeERsdklZRTVZUnhXYVpDcFNiNkNWT1dzOUEyZDFubHVfTjYzUXlEanVseVhFdWp3Z2pSMUc3dk1QUnp3U3pHM3U5VEYwUWtIRWVPenVJQWtUUUtF?oc=5" target="_blank" rel="noopener">联合早报</a></p><p class="st-meta"><b>주요 기사</b> · The Guardian · 12월 10일 10:56 · 4개 매체 보도 · China</p></div></details><details class="story bar" data-i="6" id="robotics-1" data-r style="--d:3">
+<summary><a class="st-t" href="https://www.aitimes.com/news/articleView.html?idxno=218288" target="_blank" rel="noopener">로봇 학습 데이터 기업 메카, 1억 2,600만 달러 시리즈 C 유치…SBVA 참여</a><span class="bar-x" aria-hidden="true">+</span></summary>
+<div class="bar-body"><p class="st-sum">SBVA가 로봇 학습 데이터 기업 메카(Mecka)의 1억 2,600만 달러(약 1,700억 원) 시리즈 C에 참여했다. 라이트스피드·세쿼이아캐피털·인텔도 참여했고 메카는 14억 달러 기업가치를 인정받았다.</p><p class="st-why"><b>왜 중요한가</b> 로봇 데이터 수집·가공이 독립 사업으로 대형 투자를 받고 있어, 피지컬 AI 스타트업은 데이터를 직접 모을지 사올지 결정할 근거가 된다.</p><p class="st-meta">AI타임스 · 12월 10일 11:51 · 단일 출처 · New York</p></div></details><details class="story bar" data-i="7" id="robotics-2" data-r style="--d:4">
+<summary><a class="st-t" href="https://news.google.com/rss/articles/CBMickFVX3lxTE5JS1l6UWUzemJaaXcxY3lzYm1SSUtvWUVKbXRpUDJ3SXZEcWV0SVFFSXVxTkdlR0FRdjVvOFcyX1hiZDZpZUtaSmhTYkhLQnAwZ0RhY25rNkgxXzhJSW9HU3VXOElsejJ0dnRwS0oyVXdtZw?oc=5" target="_blank" rel="noopener">중국 Horizon Robotics, 10만 7,000시간 학습한 체화 월드 모델 HWM-0 공개</a><span class="bar-x" aria-hidden="true">+</span></summary>
+<div class="bar-body"><p class="st-why"><b>왜 중요한가</b> 로봇용 월드 모델 경쟁에 중국 자율주행 칩 회사까지 들어오면서 학습 데이터 규모가 비교 기준이 된다.</p><p class="st-meta">Pandaily · 12월 10일 11:50 · 단일 출처 · China</p></div></details></div>
+</section>
+<section class="sec sheet-sec" id="world" aria-labelledby="h-world">
+<div class="sheet">
+<h2 class="sec-h" id="h-world" data-r style="--d:0"><span class="cat-dot" style="--c:#e9b21b" aria-hidden="true"></span>세계</h2>
+<p class="sec-note" data-r style="--d:1">4건 · 연합뉴스, Al Jazeera</p>
+<div class="grp"><h3 class="grp-h" data-r style="--d:0">주요 소식</h3><ul class="sh-list"><li class="story sh-item" data-i="8" id="world-0" data-r style="--d:1">
+<div class="row-top"><a class="st-t" href="https://www.yna.co.kr/view/AKR20261209154251504" target="_blank" rel="noopener">한미 군 당국, 전작권 전환 뒤 지휘구조 개편 본격 논의</a><span class="st-when">11:16</span></div>
+<p class="st-sum">전시작전통제권 전환 이후 지휘구조 개편 방안을 두고 한미 군 당국이 조만간 본격 논의에 들어간다. 미국 의회는 전작권 전환과 주한미군 감축에 대한 감독을 강화한다.</p><p class="st-why"><b>왜 중요한가</b> &#x27;병렬형 절충안&#x27;이 채택되는지가 주한미군 규모와 국방 예산 논의의 출발점이 된다.</p><p class="st-more">함께 보도: <a class="more" href="https://news.google.com/rss/articles/CBMidEFVX3lxTFBPdjBkc25WTm5JbTBzQWcyOXlka2Utbmd4VXRvSlB6VjJPWUlSUkw0d054RE1hRFhKMWVDdGFkZ0VkUlZlNDlKMXg2S1lCMDNvcnpxcFR0T0F3OHlRb09weWQ2aDNVeW0wMDBhTXFlWmlaeUxm?oc=5" target="_blank" rel="noopener">Businesskorea</a>, <a class="more" href="https://news.google.com/rss/articles/CBMiV0FVX3lxTFAtMnNQeS1DcXZsM0JHcVJ4RnRWTlVLTEhtOTc0eUhDazJUTVJ2cGhWanNkclN0MXBUTnVkQllOSTJmTlpXTmk3WmJXWThSd0hDS1J0YzlxSQ?oc=5" target="_blank" rel="noopener">The Korea Herald</a></p><p class="st-meta"><b>주요 기사</b> · 연합뉴스 · 3개 매체 보도 · South Korea</p></li></ul></div><div class="grp"><h3 class="grp-h" data-r style="--d:0">그 밖의 소식</h3><ul class="sh-list"><li class="story sh-item" data-i="9" id="world-1" data-r style="--d:1">
+<div class="row-top"><a class="st-t" href="https://www.yna.co.kr/view/AKR20261210097600504" target="_blank" rel="noopener">임웅순 외교부 장관 후보자 &quot;대미투자 속도에 맞춰 핵잠 협의&quot;</a><span class="st-when">11:27</span></div>
+<p class="st-sum">임웅순 외교부 장관 후보자가 인사청문회에서 한미 관계의 경제와 안보 부문이 균형 있게 진전되도록 대미투자 진행 속도로 핵잠 협의가 이뤄지게 하겠다고 밝혔다. 북한과의 대화 여건 조성도 다짐했다.</p><p class="st-why"><b>왜 중요한가</b> 대미투자와 핵잠 협의를 묶겠다는 방침이어서, 대미 투자를 약속한 국내 기업의 투자 일정이 외교 협상과 맞물린다.</p><p class="st-more">함께 보도: <a class="more" href="https://www.yna.co.kr/view/AKR20261210104800001" target="_blank" rel="noopener">연합뉴스</a>, <a class="more" href="https://news.google.com/rss/articles/CBMi4wFBVV95cUxPMzhiWk03SGdsNW15bENOcmVzWlBrdWRsa3ZpRHNKYUhsdV9ETGhfa2hUckRIazU1RF9kWkFvcGtoa1F1V1RXQUtBZjlVYnNKZ1dKeW5ZM3dyVy1RQS1aQjVwNHJRY2Nta193SW5NNGl4WFhhRUMxR3QwSlZBQWZrdDRaQjRlZDBXSUQ5anNBbm5PT0hrQ3pKQmpDd2dXVEpZU3pBSFh5TDZKQ2gwWU5pQXBoT3Z2RG9Ya0djV3lncXVvS3BtOUJxRC1EbUt2ekpYaEF0azZUYk5BV1ZFbmdjVnZMdw?oc=5" target="_blank" rel="noopener">Korea JoongAng Daily</a>, <a class="more" href="https://www.chosun.com/politics/diplomacy-defense/2026/12/10/FPICDULFOFCXTIEHE6RVBN6WMM/" target="_blank" rel="noopener">조선일보</a></p><p class="st-meta">연합뉴스 · 3개 매체 보도 · Seoul</p></li><li class="story sh-item" data-i="10" id="world-2" data-r style="--d:2">
+<div class="row-top"><a class="st-t" href="https://www.aljazeera.com/news/2026/12/10/us-secretary-of-state-rubio-calls-for-immediate-90-day-ceasefire-in-sudan?traffic_source=rss" target="_blank" rel="noopener">미국 루비오 국무장관, 수단에 즉각 90일 휴전 촉구</a><span class="st-when">11:00</span></div>
+<p class="st-sum">루비오 국무장관이 수단에 즉각 90일 휴전을 촉구했다. 종전을 목표로 한 4개국 협의체 Quad에서 아랍에미리트가 탈퇴한 직후다.</p><p class="st-why"><b>왜 중요한가</b> 중재국이던 아랍에미리트가 빠진 뒤라 휴전 성사 여부가 미국 단독 중재력의 시험대가 된다.</p><p class="st-meta">Al Jazeera · 단일 출처 · Sudan</p></li><li class="story sh-item" data-i="11" id="world-3" data-r style="--d:3">
+<div class="row-top"><a class="st-t" href="https://www.aljazeera.com/news/2026/12/10/ukraine-us-and-europe-weigh-peace-talks-with-russia?traffic_source=rss" target="_blank" rel="noopener">우크라이나·미국·유럽, 러시아와 평화회담 저울질</a><span class="st-when">11:05</span></div>
+<p class="st-sum">우크라이나와 미국, 유럽이 러시아와의 평화회담을 검토하고 있다. 쿠슈너 미국 특사는 종전 노력에 상당한 난관이 남아 있다고 경고했다.</p><p class="st-meta">Al Jazeera · 단일 출처 · Ukraine</p></li></ul></div>
+<p class="sheet-end">12월 10일 12:50 KST 수집<br>제목을 누르면 원문으로 이동해요</p>
+</div>
+</section>
+<section class="sec act" id="korea" aria-labelledby="h-korea">
+<h2 class="sec-h" id="h-korea" data-r style="--d:0"><span class="cat-dot" style="--c:#7d4cdb" aria-hidden="true"></span>국내</h2>
+<p class="sec-note" data-r style="--d:1">4건 · 연합뉴스</p>
+<ul class="act-list"><li class="story act-row" data-i="12" id="korea-0" data-r style="--d:2">
+<div class="row-top"><a class="st-t" href="https://www.yna.co.kr/view/AKR20261210104951001" target="_blank" rel="noopener">국회, 10일 오후 4시 본회의서 조희대 대법원장 탄핵소추안 표결</a><span class="st-when">12:36</span></div>
+<p class="st-sum">국회가 10일 오후 4시 본회의를 열어 조희대 대법원장 탄핵소추안을 표결한다. 더불어민주당은 소속 의원들에게 국회 내 대기령을 내렸다.</p><p class="st-why"><b>왜 중요한가</b> 가결되면 헌법재판소 탄핵심판이 시작되고, 14일 서울고법 전체판사회의에서 법원의 대응이 나온다.</p><p class="st-more">함께 보도: <a class="more" href="https://www.yna.co.kr/view/AKR20261210104900001" target="_blank" rel="noopener">연합뉴스</a>, <a class="more" href="https://www.yna.co.kr/view/AKR20261210106400001" target="_blank" rel="noopener">연합뉴스</a>, <a class="more" href="https://www.yna.co.kr/view/AKR20261210083400001" target="_blank" rel="noopener">연합뉴스</a></p><p class="st-meta"><b>주요 기사</b> · 연합뉴스 · 단일 출처 · Seoul</p></li><li class="story act-row" data-i="13" id="korea-1" data-r style="--d:3">
+<div class="row-top"><a class="st-t" href="https://www.yna.co.kr/view/AKR20261210094600002" target="_blank" rel="noopener">통계청 추계, 한국 인구 정점 2030년으로 10년 늦춰져…2075년 3,691만 명</a><span class="st-when">12:00</span></div>
+<p class="st-sum">혼인·출생 반등과 외국인 유입 증가로 한국 총인구 정점이 2020년에서 2030년으로 늦춰졌고, 2075년 총인구는 3,691만 명으로 전망됐다. 2075년에는 생산연령인구 1명이 노인 1명을 부양해 OECD 최고 수준이 된다.</p><p class="st-why"><b>왜 중요한가</b> 내수 시장 규모를 잡는 스타트업은 2030년 이후 감소 전환과 고령층 비중 확대를 사업 계획의 전제로 둬야 한다.</p><p class="st-more">함께 보도: <a class="more" href="https://www.yna.co.kr/view/AKR20261210102700002" target="_blank" rel="noopener">연합뉴스</a>, <a class="more" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5VVld1dXVRcG5CV1V0QXF2alZ5V0l2R1J1YjktbkNjcFRvODh1VnhSOUI3QWY2OUZOU2dkazZpa2J1SlRINTNqNjQ3bWdHc2RsazJTUmFNb1lXQQ?oc=5" target="_blank" rel="noopener">Yonhap News Agency</a></p><p class="st-meta">연합뉴스 · 2개 매체 보도 · South Korea</p></li><li class="story act-row" data-i="14" id="korea-2" data-r style="--d:4">
+<div class="row-top"><a class="st-t" href="https://www.yna.co.kr/view/AKR20261210094751004" target="_blank" rel="noopener">대법원, 이상민 전 행안부 장관 내란 사건 14일 선고</a><span class="st-when">11:47</span></div>
+<p class="st-sum">대법원이 이상민 전 행정안전부 장관의 내란 중요임무 종사 혐의 상고심 선고일을 14일로 지정했다. 전원합의체에서 다시 소부로 넘겨 선고한다.</p><p class="st-why"><b>왜 중요한가</b> 내란 관련 사건 중 대법원 판단이 나오는 첫 사례 가운데 하나여서 다른 피고인 재판의 기준이 된다.</p><p class="st-meta">연합뉴스 · 단일 출처 · Seoul</p></li><li class="story act-row" data-i="15" id="korea-3" data-r style="--d:4">
+<div class="row-top"><a class="st-t" href="https://www.yna.co.kr/view/AKR20261210104300001" target="_blank" rel="noopener">농지 특별조사법 농해수위 통과…농지법 위반 행정처분 3년 유예</a><span class="st-when">12:11</span></div>
+<p class="st-sum">농지 전수조사에서 적발된 관행적 임대차 등 농지법 위반에 대한 행정처분을 3년간 유예하는 법안이 국회 농림축산식품해양수산위원회 전체회의를 통과했다.</p><p class="st-meta">연합뉴스 · 단일 출처 · Seoul</p></li></ul>
+</section>
+<section class="sec ends" id="economy" aria-labelledby="h-economy">
+<div class="ends-col">
+<h2 class="sec-h" id="h-economy" data-r style="--d:0"><span class="cat-dot" style="--c:#d8382b" aria-hidden="true"></span>경제</h2>
+<p class="sec-note" data-r style="--d:1">5건 · 한국경제, 연합뉴스 · 기사가 난 곳으로 묶었어요</p>
+<div class="end-grp"><p class="end-g" data-r style="--d:0">미주</p><ul class="end-list"><li class="story end-row" data-i="18" id="economy-2" data-r style="--d:1">
+<span class="dot" aria-hidden="true"></span><div class="end-main"><a class="st-t" href="https://www.hankyung.com/article/202612101322i" target="_blank" rel="noopener">미국 연준 금리 인상 뒤 내년 최대 3회 추가 인상 열어 둬…트럼프 &quot;경제 죽이려 한다&quot; 반발</a><p class="st-sum">연준이 내년 최대 3회 인상 가능성을 열어 뒀고, 경기 둔화 우려로 장기물 금리는 내렸다. 트럼프 대통령은 연준이 미국 경제를 죽이려 한다고 반발했다.</p><p class="st-why"><b>왜 중요한가</b> 달러 조달 비용이 더 오를 수 있어, 해외 투자 유치나 달러 결제가 많은 스타트업은 내년 3월 FOMC 전 환율·자금 계획을 다시 볼 필요가 있다.</p><p class="st-more">함께 보도: <a class="more" href="https://news.google.com/rss/articles/CBMinAFBVV95cUxPcDNBNl9ubWdXcFJST3lzTGRrUERUTGNQYmNTQ2ZERHRoZE5aQUdNLXZVSDlxNzNrTnQ2R2FMczJlNlJhTTNGQmhjcGt1aFVRM0x1LTUxaWhIcEFqVVdnWDd0aThxdUlrUEEwTHZscTZzNlJ2cVduOFNES2UxTG1INENHZnZ1SWw1Y3RjX0JZYXBFY3RsanpFdFd6WXA?oc=5" target="_blank" rel="noopener">Yahoo Finance</a></p><p class="st-meta">한국경제 · 2개 매체 보도 · Washington</p></div><span class="st-when">10:53</span></li></ul></div><div class="end-grp"><p class="end-g" data-r style="--d:0">아시아·태평양</p><ul class="end-list"><li class="story end-row is-top" data-i="16" id="economy-0" data-r style="--d:1">
+<span class="dot" aria-hidden="true"></span><div class="end-main"><a class="st-t" href="https://www.hankyung.com/article/2026121013796" target="_blank" rel="noopener">국민성장펀드, 내년 40조 원 공급…해외 창업기업·광산에도 투자 검토</a><p class="st-sum">국민성장펀드가 내년 40조 원을 공급하고 해외 창업기업과 광산에도 처음 투자하는 방안을 검토한다.</p><p class="st-why"><b>왜 중요한가</b> 해외 법인을 둔 한국 창업자도 투자 대상이 될 수 있어, 펀드 운용사 선정과 세부 기준 발표를 지켜볼 만하다.</p><p class="st-more">함께 보도: <a class="more" href="https://www.hankyung.com/article/202612101305i" target="_blank" rel="noopener">한국경제</a>, <a class="more" href="https://news.google.com/rss/articles/CBMirgFBVV95cUxNb19vRGlMRDIxOG5jX085Nl9NNjF5bHFTWnN4MEpoc0Q4bW9MMEdnN2lEa2pjWGV1bUpQVXc2UmNzN1BxYVVHVXpFeFhfN1Y5M0hnb2ZudEZKUVNXUC0wN0xvWl91d05Cb0RFaE9VTExPSVVfb2lucmhVdXBrQVBJcjhjbG9SMC1mVlBDd1cwTTliM0NWUXVURjI0cHpBSjcxWEVtQmkwQV82dXc2VXc?oc=5" target="_blank" rel="noopener">Korea JoongAng Daily</a></p><p class="st-meta"><b>주요 기사</b> · 한국경제 · 2개 매체 보도 · Seoul</p></div><span class="st-when">10:51</span></li><li class="story end-row" data-i="17" id="economy-1" data-r style="--d:2">
+<span class="dot" aria-hidden="true"></span><div class="end-main"><a class="st-t" href="https://www.yna.co.kr/view/AKR20261210089100030" target="_blank" rel="noopener">중기부, 내년 수출바우처 두 갈래로 나누고 예산 2배 이상 확대</a><p class="st-sum">중소벤처기업부가 내년 수출바우처를 수출 진입장벽 해소와 단계별 맞춤형 성장 지원으로 나누고 지원 예산을 2배 이상 늘린다. 2027년 중소기업 수출 지원 예산은 8,053억 원이다.</p><p class="st-why"><b>왜 중요한가</b> 해외 진출을 준비하는 스타트업은 내년 초 공고에서 어느 트랙에 맞는지 미리 정해 둘 필요가 있다.</p><p class="st-more">함께 보도: <a class="more" href="https://news.google.com/rss/articles/CBMiggFBVV95cUxPamZYbzdndnpISjc3cDJJd0hENE80cnJJVGVUZGpIdU9raE9WUWZrLTFGMkpZTlo3ckJRRHBkVTZJREliaHVKMENyZV9CRGtYa3BtVGd5RUI3eWtrUjNoR1FpOUY5cFRWUDdpbnBzTkROSnl3NWJMcjl1MWtUbFZrMUZn0gGWAUFVX3lxTFBNa0tHdWFtOHVWdnBQWU91UDhNNk9yVDVuZ000QnVFZjFLUS1JSlZTR1B3eGZWR0c4WllCVjNmODlQcUZOa0JpMTNmcXBUMXhCRmRfek9DSHpwRjBvR0ktNGMyQi00cGJVejk5RnI1OFRrZTdIRVExbjREc1V3RmZUYkJkZklGR1R1QTdSMGxSc0Q4VjZlZw?oc=5" target="_blank" rel="noopener">Chosunbiz</a></p><p class="st-meta">연합뉴스 · 2개 매체 보도 · Seoul</p></div><span class="st-when">12:00</span></li><li class="story end-row" data-i="19" id="economy-3" data-r style="--d:3">
+<span class="dot" aria-hidden="true"></span><div class="end-main"><a class="st-t" href="https://www.yna.co.kr/view/AKR20261210099100002" target="_blank" rel="noopener">금융당국, 고가주택·고액 주담대 위험가중치 최대 4배로</a><p class="st-sum">내년부터 고가주택이나 고액 주택담보대출을 받으려는 차주의 대출 문턱이 높아지고, 위험가중치는 최대 4배가 된다.</p><p class="st-meta">연합뉴스 · 단일 출처 · Seoul</p></div><span class="st-when">12:00</span></li><li class="story end-row" data-i="20" id="economy-4" data-r style="--d:4">
+<span class="dot" aria-hidden="true"></span><div class="end-main"><a class="st-t" href="https://www.yna.co.kr/view/AKR20261210041300030" target="_blank" rel="noopener">APEC 스타트업 100여 곳, 컴업 2026서 국내외 대기업과 협력 모색</a><p class="st-sum">중소벤처기업부가 10일 코엑스에서 열린 컴업 2026에서 APEC 스타트업 100여 곳과 국내외 대기업의 기술·투자 협력을 모색하는 행사를 열었다.</p><p class="st-meta">연합뉴스 · 단일 출처 · Seoul</p></div><span class="st-when">12:00</span></li></ul></div>
+</div>
+</section>
+<section class="sec act" id="beauty" aria-labelledby="h-beauty">
+<h2 class="sec-h" id="h-beauty" data-r style="--d:0"><span class="cat-dot" style="--c:#d6409a" aria-hidden="true"></span>뷰티</h2>
+<p class="sec-note" data-r style="--d:1">3건 · 코스인코리아닷컴, 장업신문</p>
+<ul class="act-list"><li class="story act-row" data-i="21" id="beauty-0" data-r style="--d:2">
+<div class="row-top"><a class="st-t" href="https://news.google.com/rss/articles/CBMiY0FVX3lxTFBiU0swbERydXZJRzlPamxNZ1JDTkpEMXdaa0ZjZUhPTXZMRGM0UlREb1AtYTVzQ1NSclZhNjJ5elU0VWlRZHRUN1g5ZE5XVG5KZnZoMkZFQUlxWWV4eEpSa0ppZw?oc=5" target="_blank" rel="noopener">보산진, 2027년 화장품 수출 190억 달러로 25% 증가 전망</a><span class="st-when">10:15</span></div>
+<p class="st-sum">한국보건산업진흥원은 내년 화장품 수출이 190억 달러로 25% 늘고, 기초화장품이 152억 달러로 80%를 차지할 것으로 전망했다.</p><p class="st-why"><b>왜 중요한가</b> 기초화장품 쏠림이 커서, 색조·바디 브랜드는 수출 지원·바이어 매칭에서 상대적으로 덜 주목받을 수 있는 점을 감안해야 한다.</p><p class="st-more">함께 보도: <a class="more" href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBUbnl0NEtSUE10cENzSFJfVWJhanVlVTJQQjBKNmFlVFZXQlROd3BBYTM5dEMyWVhUTTA3aW1BWXZUd3pmcFNuV2hwLTNzTklvV1JmS1pCZHYtaEQzVTgtN2tYVnRJX0hCQV9pSEJMUC0?oc=5" target="_blank" rel="noopener">시장경제신문</a></p><p class="st-meta"><b>주요 기사</b> · 코스인코리아닷컴 · 2개 매체 보도 · Seoul</p></li><li class="story act-row" data-i="22" id="beauty-1" data-r style="--d:3">
+<div class="row-top"><a class="st-t" href="https://www.jangup.com/news/articleView.html?idxno=100769" target="_blank" rel="noopener">Anua·제로이드, 미국 아마존 블랙프라이데이 매출 급증</a><span class="st-when">10:09</span></div>
+<p class="st-sum">더파운더즈의 Anua는 아마존 블랙프라이데이에서 전년 대비 매출이 2배 이상 늘어 역대 최대를 기록했다. 네오팜 제로이드는 같은 기간 전년 동기 대비 154% 늘었다.</p><p class="st-why"><b>왜 중요한가</b> 미국 아마존 연말 행사 실적이 K-뷰티 브랜드의 4분기 실적과 내년 미국 재고 계획을 가르는 기준이 된다.</p><p class="st-more">함께 보도: <a class="more" href="https://www.jangup.com/news/articleView.html?idxno=100770" target="_blank" rel="noopener">장업신문</a>, <a class="more" href="https://news.google.com/rss/articles/CBMicEFVX3lxTE5qXzVxQVV5OVgyMkFnX0FNYjNraUhXVlhSZ0N3eTZsTk1Heml2S0ZNbVNXcEFFOWhzNjRkQ1lMbTRjRnpoS3FfMXd5dmJtUzZUZlZLemNoNEl5TUt6aVVkTE9lcjl6S0thcUJoSmlEVlc?oc=5" target="_blank" rel="noopener">시장경제신문</a></p><p class="st-meta">장업신문 · 2개 매체 보도 · United States</p></li><li class="story act-row" data-i="23" id="beauty-2" data-r style="--d:4">
+<div class="row-top"><a class="st-t" href="https://www.jangup.com/news/articleView.html?idxno=100775" target="_blank" rel="noopener">화장품 ODM 엔코스, 무역의 날 &#x27;3,000만 달러 수출의 탑&#x27; 수상</a><span class="st-when">10:31</span></div>
+<p class="st-sum">화장품 ODM 기업 엔코스가 제63회 무역의 날에 3,000만 달러 수출의 탑을 받았다. 스킨케어와 하이드로겔 분야 개발·생산 역량으로 해외 사업을 넓혔다.</p><p class="st-why"><b>왜 중요한가</b> 인디 브랜드가 위탁 생산처를 고를 때 하이드로겔처럼 특화 공정을 가진 중견 ODM이 선택지로 늘고 있다.</p><p class="st-meta">장업신문 · 단일 출처 · Seoul</p></li></ul>
+</section>
+  </main>
+</div>
+<footer class="foot">
+  <div class="foot-top">
+    <nav class="foot-nav" aria-label="분야 다시 보기"><a href="#ai"><span class="cat-dot" style="--c:#2f5bd8" aria-hidden="true"></span>AI<span class="n">5</span></a><a href="#robotics"><span class="cat-dot" style="--c:#1c8a55" aria-hidden="true"></span>로보틱스<span class="n">3</span></a><a href="#world"><span class="cat-dot" style="--c:#e9b21b" aria-hidden="true"></span>세계<span class="n">4</span></a><a href="#korea"><span class="cat-dot" style="--c:#7d4cdb" aria-hidden="true"></span>국내<span class="n">4</span></a><a href="#economy"><span class="cat-dot" style="--c:#d8382b" aria-hidden="true"></span>경제<span class="n">5</span></a><a href="#beauty"><span class="cat-dot" style="--c:#d6409a" aria-hidden="true"></span>뷰티<span class="n">3</span></a><a href="#markets">시장</a><a href="#top">맨 위로</a></nav>
+    <div class="foot-info">
+      <p>AI가 고르고 요약했어요. 요약은 기사 제목과 소개문만 근거로 썼으니, 중요한 내용은 원문에서 확인하세요.</p>
+      <details><summary>수집한 피드 41곳</summary><ul><li>AI · OpenAI · 0/1453건</li><li>AI · Google DeepMind · 0/100건</li><li>AI · Hugging Face · 0/932건</li><li>AI · TechCrunch · 실패 HTTPError: HTTP Error 403: Forbidden</li><li>AI · Google News · 25/100건</li><li>AI · Google News · 25/100건</li><li>AI · AI타임스 · 12/50건</li><li>AI · ZDNet Korea · 25/30건</li><li>AI · Claude Code · 1/10건</li><li>AI · GitHub Changelog 1/10건</li><li>AI · Simon Willison · 3/30건</li><li>AI · The Verge · 1/10건</li><li>AI · Bloomberg · 18/20건</li><li>AI · Hacker News · 2/8건</li><li>Robotics · IEEE Spectrum · 0/30건</li><li>Robotics · Google News · 25/100건</li><li>Robotics · 로봇신문 · 0/50건</li><li>Robotics · The Robot Report 1/15건</li><li>World News BBC · 3/37건</li><li>World News The Guardian · 19/45건</li><li>World News NPR · 0/10건</li><li>World News Al Jazeera · 22/25건</li><li>World News Google News · 25/100건</li><li>World News 연합뉴스 · 25/120건</li><li>Korea · 연합뉴스 · 25/120건</li><li>Korea · 연합뉴스 · 25/120건</li><li>Korea · 조선일보 · 17/100건</li><li>Korea · 경향신문 · 13/50건</li><li>Economy · BBC · 6/50건</li><li>Economy · Federal Reserve · 0/15건</li><li>Economy · Google News · 25/100건</li><li>Economy · Google News · 25/100건</li><li>Economy · 연합뉴스 · 12/120건</li><li>Economy · 한국경제 · 25/50건</li><li>Economy · 벤처스퀘어 · 8/30건</li><li>Beauty · WWD · 0/10건</li><li>Beauty · Glossy · 0/20건</li><li>Beauty · 장업신문 · 9/50건</li><li>Beauty · Google News · 2/61건</li><li>Beauty · Google News · 7/73건</li><li>Beauty · Google News · 14/46건</li></ul></details>
+    </div>
+  </div>
+  <div class="foot-places"><div class="fp"><p class="fp-l">오늘 기사가 난 곳, 지구본에 찍힌 순서대로</p><p class="places">San Francisco · United States · Seoul · China · New York · South Korea · Sudan · Ukraine · Washington</p></div><div class="fp" id="past"><p class="fp-l">지난 판</p><div class="cals"><div class="cal-nav"><button type="button" data-d="-1" aria-label="이전 달">‹</button><button type="button" data-d="1" aria-label="다음 달">›</button></div><table class="cal"><caption>2026년 10월</caption><thead><tr><th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td><span>1</span></td><td><span>2</span></td><td><span>3</span></td></tr><tr><td><span>4</span></td><td><span>5</span></td><td><span>6</span></td><td><span>7</span></td><td><span>8</span></td><td><span>9</span></td><td><span>10</span></td></tr><tr><td><span>11</span></td><td><span>12</span></td><td><span>13</span></td><td><span>14</span></td><td><span>15</span></td><td><span>16</span></td><td><span>17</span></td></tr><tr><td><span>18</span></td><td><span>19</span></td><td><span>20</span></td><td><span>21</span></td><td><span>22</span></td><td><span>23</span></td><td><span>24</span></td></tr><tr><td><span>25</span></td><td><span>26</span></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-10-27.html" aria-label="10월 27일(화)">27</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-10-28.html" aria-label="10월 28일(수)">28</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-10-29.html" aria-label="10월 29일(목)">29</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-10-30.html" aria-label="10월 30일(금)">30</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-10-31.html" aria-label="10월 31일(토)">31</a></td></tr></tbody></table><table class="cal"><caption>2026년 11월</caption><thead><tr><th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr></thead><tbody><tr><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-01.html" aria-label="11월 1일(일)">1</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-02.html" aria-label="11월 2일(월)">2</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-03.html" aria-label="11월 3일(화)">3</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-04.html" aria-label="11월 4일(수)">4</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-05.html" aria-label="11월 5일(목)">5</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-06.html" aria-label="11월 6일(금)">6</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-07.html" aria-label="11월 7일(토)">7</a></td></tr><tr><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-08.html" aria-label="11월 8일(일)">8</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-09.html" aria-label="11월 9일(월)">9</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-10.html" aria-label="11월 10일(화)">10</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-11.html" aria-label="11월 11일(수)">11</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-12.html" aria-label="11월 12일(목)">12</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-13.html" aria-label="11월 13일(금)">13</a></td><td><span>14</span></td></tr><tr><td><span>15</span></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-16.html" aria-label="11월 16일(월)">16</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-17.html" aria-label="11월 17일(화)">17</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-18.html" aria-label="11월 18일(수)">18</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-19.html" aria-label="11월 19일(목)">19</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-20.html" aria-label="11월 20일(금)">20</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-21.html" aria-label="11월 21일(토)">21</a></td></tr><tr><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-22.html" aria-label="11월 22일(일)">22</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-23.html" aria-label="11월 23일(월)">23</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-24.html" aria-label="11월 24일(화)">24</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-25.html" aria-label="11월 25일(수)">25</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-26.html" aria-label="11월 26일(목)">26</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-27.html" aria-label="11월 27일(금)">27</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-28.html" aria-label="11월 28일(토)">28</a></td></tr><tr><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-29.html" aria-label="11월 29일(일)">29</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-11-30.html" aria-label="11월 30일(월)">30</a></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table><table class="cal"><caption>2026년 12월</caption><thead><tr><th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr></thead><tbody><tr><td></td><td></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-12-01.html" aria-label="12월 1일(화)">1</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-12-02.html" aria-label="12월 2일(수)">2</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-12-03.html" aria-label="12월 3일(목)">3</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-12-04.html" aria-label="12월 4일(금)">4</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-12-05.html" aria-label="12월 5일(토)">5</a></td></tr><tr><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-12-06.html" aria-label="12월 6일(일)">6</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-12-07.html" aria-label="12월 7일(월)">7</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-12-08.html" aria-label="12월 8일(화)">8</a></td><td><a href="https://mrtmi-0315.github.io/morning-wire/2026-12-09.html" aria-label="12월 9일(수)">9</a></td><td><b aria-current="date">10</b></td><td><span>11</span></td><td><span>12</span></td></tr><tr><td><span>13</span></td><td><span>14</span></td><td><span>15</span></td><td><span>16</span></td><td><span>17</span></td><td><span>18</span></td><td><span>19</span></td></tr><tr><td><span>20</span></td><td><span>21</span></td><td><span>22</span></td><td><span>23</span></td><td><span>24</span></td><td><span>25</span></td><td><span>26</span></td></tr><tr><td><span>27</span></td><td><span>28</span></td><td><span>29</span></td><td><span>30</span></td><td><span>31</span></td><td></td><td></td></tr></tbody></table></div></div></div>
+  <p class="foot-mark" aria-hidden="true">morning wire</p>
+  <p class="foot-legal">TMI 모닝 와이어 · 2026년 12월 10일 목요일 주간 · 점심에 확인해보는 소식들</p>
+</footer>
+<script type="application/json" id="globe-data">{"stories": [{"c": "AI", "col": "#2f5bd8", "t": "Anthropic, Claude로 암호 해독하는 사용 금지…미국 정부엔 타원곡선암호 위험 알려", "u": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPU204TnZhek1xSnFWemQ0ZWl3VHFCUERNcGF6ejRHbUtNdVJ4OTZtc1A5QXB5QkswU3dVYnp6TWJjYWZ3NS0wME5xeTlTQjR0blZCbE42OV9YaFVoSUFkazNCcXJLamR3WmRwaE8tVTF5ekNJVmxWcE1SdXAxVEJBRGVZd1Z2WHNJM0E?oc=5", "s": "CBS News", "p": "San Francisco", "l": [37.77, -122.42]}, {"c": "AI", "col": "#2f5bd8", "t": "미국 17개 주 실업급여 시스템에 AI 악용 공격…최소 7개 주 포털 중단", "u": "https://www.theguardian.com/us-news/2026/dec/09/ai-attacks-unemployment-systems", "s": "The Guardian", "p": "United States", "l": [38.91, -77.04]}, {"c": "AI", "col": "#2f5bd8", "t": "OpenAI, AI 에이전트 'Dots'가 사용자 대신 전화 거는 기능 시험", "u": "https://www.bloomberg.com/news/articles/2026-12-09/openai-is-testing-ability-for-ai-tool-to-make-outbound-calls", "s": "Bloomberg", "p": "San Francisco", "l": [37.77, -122.42]}, {"c": "AI", "col": "#2f5bd8", "t": "Google Cloud 기업용 Gemini 에이전트, Anthropic·OpenAI 모델도 고를 수 있어", "u": "https://zdnet.co.kr/view/?no=20261210114343", "s": "ZDNet Korea", "p": null, "l": null}, {"c": "AI", "col": "#2f5bd8", "t": "SK텔레콤, 노타와 'A.X K2' 경량화해 허깅페이스 공개", "u": "https://www.aitimes.com/news/articleView.html?idxno=218281", "s": "AI타임스", "p": "Seoul", "l": [37.57, 126.98]}, {"c": "로보틱스", "col": "#1c8a55", "t": "중국, 주하이 에어쇼에서 휴머노이드 로봇 병사·군집 드론 공개", "u": "https://www.theguardian.com/world/2026/dec/10/china-airshow-2026-swarm-drones-uncrewed-stealth-fighters-robot-soldiers-pla-military-might", "s": "The Guardian", "p": "China", "l": [39.9, 116.4]}, {"c": "로보틱스", "col": "#1c8a55", "t": "로봇 학습 데이터 기업 메카, 1억 2,600만 달러 시리즈 C 유치…SBVA 참여", "u": "https://www.aitimes.com/news/articleView.html?idxno=218288", "s": "AI타임스", "p": "New York", "l": [40.71, -74.01]}, {"c": "로보틱스", "col": "#1c8a55", "t": "중국 Horizon Robotics, 10만 7,000시간 학습한 체화 월드 모델 HWM-0 공개", "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE5JS1l6UWUzemJaaXcxY3lzYm1SSUtvWUVKbXRpUDJ3SXZEcWV0SVFFSXVxTkdlR0FRdjVvOFcyX1hiZDZpZUtaSmhTYkhLQnAwZ0RhY25rNkgxXzhJSW9HU3VXOElsejJ0dnRwS0oyVXdtZw?oc=5", "s": "Pandaily", "p": "China", "l": [39.9, 116.4]}, {"c": "세계", "col": "#e9b21b", "t": "한미 군 당국, 전작권 전환 뒤 지휘구조 개편 본격 논의", "u": "https://www.yna.co.kr/view/AKR20261209154251504", "s": "연합뉴스", "p": "South Korea", "l": [37.57, 126.98]}, {"c": "세계", "col": "#e9b21b", "t": "임웅순 외교부 장관 후보자 \"대미투자 속도에 맞춰 핵잠 협의\"", "u": "https://www.yna.co.kr/view/AKR20261210097600504", "s": "연합뉴스", "p": "Seoul", "l": [37.57, 126.98]}, {"c": "세계", "col": "#e9b21b", "t": "미국 루비오 국무장관, 수단에 즉각 90일 휴전 촉구", "u": "https://www.aljazeera.com/news/2026/12/10/us-secretary-of-state-rubio-calls-for-immediate-90-day-ceasefire-in-sudan?traffic_source=rss", "s": "Al Jazeera", "p": "Sudan", "l": [15.5, 32.56]}, {"c": "세계", "col": "#e9b21b", "t": "우크라이나·미국·유럽, 러시아와 평화회담 저울질", "u": "https://www.aljazeera.com/news/2026/12/10/ukraine-us-and-europe-weigh-peace-talks-with-russia?traffic_source=rss", "s": "Al Jazeera", "p": "Ukraine", "l": [50.45, 30.52]}, {"c": "국내", "col": "#7d4cdb", "t": "국회, 10일 오후 4시 본회의서 조희대 대법원장 탄핵소추안 표결", "u": "https://www.yna.co.kr/view/AKR20261210104951001", "s": "연합뉴스", "p": "Seoul", "l": [37.57, 126.98]}, {"c": "국내", "col": "#7d4cdb", "t": "통계청 추계, 한국 인구 정점 2030년으로 10년 늦춰져…2075년 3,691만 명", "u": "https://www.yna.co.kr/view/AKR20261210094600002", "s": "연합뉴스", "p": "South Korea", "l": [37.57, 126.98]}, {"c": "국내", "col": "#7d4cdb", "t": "대법원, 이상민 전 행안부 장관 내란 사건 14일 선고", "u": "https://www.yna.co.kr/view/AKR20261210094751004", "s": "연합뉴스", "p": "Seoul", "l": [37.57, 126.98]}, {"c": "국내", "col": "#7d4cdb", "t": "농지 특별조사법 농해수위 통과…농지법 위반 행정처분 3년 유예", "u": "https://www.yna.co.kr/view/AKR20261210104300001", "s": "연합뉴스", "p": "Seoul", "l": [37.57, 126.98]}, {"c": "경제", "col": "#d8382b", "t": "국민성장펀드, 내년 40조 원 공급…해외 창업기업·광산에도 투자 검토", "u": "https://www.hankyung.com/article/2026121013796", "s": "한국경제", "p": "Seoul", "l": [37.57, 126.98]}, {"c": "경제", "col": "#d8382b", "t": "중기부, 내년 수출바우처 두 갈래로 나누고 예산 2배 이상 확대", "u": "https://www.yna.co.kr/view/AKR20261210089100030", "s": "연합뉴스", "p": "Seoul", "l": [37.57, 126.98]}, {"c": "경제", "col": "#d8382b", "t": "미국 연준 금리 인상 뒤 내년 최대 3회 추가 인상 열어 둬…트럼프 \"경제 죽이려 한다\" 반발", "u": "https://www.hankyung.com/article/202612101322i", "s": "한국경제", "p": "Washington", "l": [38.91, -77.04]}, {"c": "경제", "col": "#d8382b", "t": "금융당국, 고가주택·고액 주담대 위험가중치 최대 4배로", "u": "https://www.yna.co.kr/view/AKR20261210099100002", "s": "연합뉴스", "p": "Seoul", "l": [37.57, 126.98]}, {"c": "경제", "col": "#d8382b", "t": "APEC 스타트업 100여 곳, 컴업 2026서 국내외 대기업과 협력 모색", "u": "https://www.yna.co.kr/view/AKR20261210041300030", "s": "연합뉴스", "p": "Seoul", "l": [37.57, 126.98]}, {"c": "뷰티", "col": "#d6409a", "t": "보산진, 2027년 화장품 수출 190억 달러로 25% 증가 전망", "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBiU0swbERydXZJRzlPamxNZ1JDTkpEMXdaa0ZjZUhPTXZMRGM0UlREb1AtYTVzQ1NSclZhNjJ5elU0VWlRZHRUN1g5ZE5XVG5KZnZoMkZFQUlxWWV4eEpSa0ppZw?oc=5", "s": "코스인코리아닷컴", "p": "Seoul", "l": [37.57, 126.98]}, {"c": "뷰티", "col": "#d6409a", "t": "Anua·제로이드, 미국 아마존 블랙프라이데이 매출 급증", "u": "https://www.jangup.com/news/articleView.html?idxno=100769", "s": "장업신문", "p": "United States", "l": [38.91, -77.04]}, {"c": "뷰티", "col": "#d6409a", "t": "화장품 ODM 엔코스, 무역의 날 '3,000만 달러 수출의 탑' 수상", "u": "https://www.jangup.com/news/articleView.html?idxno=100775", "s": "장업신문", "p": "Seoul", "l": [37.57, 126.98]}], "tour": [0, 1, 5, 6, 8, 9, 12, 13, 16, 17, 21, 22]}</script>
+<script>
+// editions published after this page was built become links (Pages only; elsewhere they stay plain text)
+// 지난 판 달력: 이번 달부터 보여 주고 ‹ › 로 넘긴다
+document.querySelectorAll('.cals').forEach((box) => {
+  const cals = [...box.querySelectorAll('.cal')], btns = box.querySelectorAll('.cal-nav button');
+  let i = cals.length - 1;
+  const go = () => { cals.forEach((c, k) => c.classList.toggle('on', k === i)); btns[0] && (btns[0].disabled = i === 0, btns[1].disabled = i === cals.length - 1); };
+  btns.forEach((b) => b.addEventListener('click', () => { i = Math.min(cals.length - 1, Math.max(0, i + +b.dataset.d)); go(); }));
+  go();
+});
+document.querySelectorAll('.say-eds span[data-href]').forEach((el) => {
+  fetch(el.dataset.href, { method: 'HEAD', cache: 'no-store' }).then((r) => {
+    if (!r.ok) return;
+    const a = document.createElement('a'); a.href = el.dataset.href; a.textContent = el.textContent; el.replaceWith(a);
+  }).catch(() => {});
+});
+// entrances: once, and never left hidden if the observer is missing
+(() => {
+  const els = document.querySelectorAll('[data-r]');
+  if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-in')); return; }
+  const io = new IntersectionObserver((es) => { for (const en of es) if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }, { threshold: 0 });
+  els.forEach((el) => io.observe(el));
+})();
+// fit "morning wire" to the width it has; every display-size word uses the same size
+(() => {
+  const mark = document.querySelector('.mark'), word = mark.firstElementChild;
+  const fit = () => {
+    const cur = parseFloat(getComputedStyle(word).fontSize), w = word.getBoundingClientRect().width / (parseFloat(getComputedStyle(mark).scale) || 1);
+    if (w > 0) document.documentElement.style.setProperty('--s-display', (cur * mark.clientWidth / w).toFixed(2) + 'px');
+  };
+  fit(); document.fonts && document.fonts.ready.then(fit);
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 80); });
+})();
+</script>
+<script type="module">
+const stage = document.getElementById('globe');
+const D = JSON.parse(document.getElementById('globe-data').textContent);
+const S = D.stories, T = D.tour;
+if (!S.length) throw new Error('no stories');
+const M = S.map((s, i) => ({ ...s, i })).filter((s) => s.l);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s) => stage.querySelector(s);
+const dl = $('.dateline'), link = $('.dl-a'), pauseBtn = $('.pause'), nextBtn = $('.next'), canvas = $('canvas');
+const rows = [...document.querySelectorAll('.story[data-i]')];
+const toAngles = ([lat, lng]) => [Math.PI - (lng * Math.PI / 180 - Math.PI / 2), lat * Math.PI / 180];
+const wrap = (x) => ((x + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+const rgb = (name) => { const h = getComputedStyle(stage).getPropertyValue(name).trim(); return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255); };
+let cur = T.length ? T[0] : 0, tpos = 0, timer = null, paused = reduce, target = null, globe = null, raf = 0, heroIn = true;
+let [phi, theta] = toAngles((S[cur] && S[cur].l) || [37.57, 126.98]); phi -= 1.2; theta = 0.3;
+
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+const markers = () => { const k = S[cur] && S[cur].c;
+  return M.map((m) => ({ location: m.l, size: m.i === cur ? 0.1 : m.c === k ? 0.05 : 0.035, color: hex(m.col) })); };
+const coord = ([la, lo]) => `${Math.abs(la).toFixed(2)}°${la >= 0 ? 'N' : 'S'} ${Math.abs(lo).toFixed(2)}°${lo >= 0 ? 'E' : 'W'}`;
+
+function show(i, how) {
+  cur = i; const s = S[i];
+  $('.dl-where').style.setProperty('--c', s.col);
+  dl.setAttribute('aria-live', how === 'manual' ? 'polite' : 'off');
+  $('.dl-cat').textContent = s.c;
+  $('.dl-place').textContent = s.p || '장소 정보 없음';
+  $('.dl-coord').textContent = s.l ? ` · ${coord(s.l)}` : '';
+  $('.dl-count').textContent = how === 'tour' ? `주요 기사 ${T.indexOf(i) + 1}/${T.length}` : `기사 ${i + 1}/${S.length}`;
+  link.textContent = s.t; if (/^https?:\/\//.test(s.u)) link.href = s.u;
+  $('.dl-src').textContent = s.s;
+  dl.classList.remove('swap'); void dl.offsetWidth; dl.classList.add('swap');
+  rows.forEach((r) => r.classList.toggle('is-on', how !== 'tour' && +r.dataset.i === i));
+  if (s.l) { target = toAngles(s.l); if (reduce) [phi, theta] = target; }
+  globe?.update({ markers: markers() });
+  kick();
+}
+function tour() { clearInterval(timer); timer = null; if (paused || !heroIn || !T.length) return; timer = setInterval(() => { tpos = (tpos + 1) % T.length; show(T[tpos], 'tour'); }, 5000); }
+function frame() {
+  raf = 0; let moving = false;
+  if (target) { const dp = wrap(target[0] - phi), dt = target[1] - theta;
+    if (Math.abs(dp) > 1e-3 || Math.abs(dt) > 1e-3) { phi += dp * 0.08; theta += dt * 0.08; moving = true; } }
+  else if (!paused) { phi += 0.0025; moving = true; }
+  globe.update({ phi, theta });
+  if (moving) kick();
+}
+function kick() { if (globe && !raf && !document.hidden) raf = requestAnimationFrame(frame); }
+
+pauseBtn.addEventListener('click', () => {
+  paused = !paused; pauseBtn.setAttribute('aria-pressed', String(paused)); pauseBtn.textContent = paused ? '재생' : '일시정지';
+  tour(); kick();
+});
+if (paused) { pauseBtn.setAttribute('aria-pressed', 'true'); pauseBtn.textContent = '재생'; }
+nextBtn.addEventListener('click', () => {
+  if (heroIn && T.length) { tpos = (tpos + 1) % T.length; show(T[tpos], 'manual'); tour(); return; }
+  const nx = rows[rows.findIndex((r) => +r.dataset.i === cur) + 1];  // page order: 경제 is grouped by place
+  if (nx) nx.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+});
+canvas.addEventListener('click', () => pauseBtn.click());
+// the reading line: whichever story crosses it is the one the globe turns to
+const spy = new IntersectionObserver((es) => { for (const en of es) if (en.isIntersecting && !heroIn) show(+en.target.dataset.i, 'spy'); },
+  { rootMargin: '-42% 0px -52% 0px' });
+rows.forEach((r) => spy.observe(r));
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) rows.forEach((r) => r.addEventListener('pointerenter', () => { if (!heroIn) show(+r.dataset.i, 'spy'); }));
+rows.forEach((r) => r.addEventListener('focusin', () => show(+r.dataset.i, 'manual')));
+new IntersectionObserver(([en]) => { heroIn = en.isIntersecting; if (heroIn && T.length) { rows.forEach((r) => r.classList.remove('is-on')); show(T[tpos], 'tour'); } tour(); },
+  { threshold: 0.25 }).observe(document.getElementById('top'));
+document.addEventListener('visibilitychange', kick);
+
+try {
+  const c = document.createElement('canvas');
+  if (!(c.getContext('webgl2') || c.getContext('webgl'))) throw new Error('no webgl');
+  const { default: createGlobe } = await import('https://cdn.jsdelivr.net/npm/cobe@2.0.1/+esm');
+  const size = () => canvas.offsetWidth || 300;
+  globe = createGlobe(canvas, {
+    devicePixelRatio: Math.min(2, window.devicePixelRatio || 1), width: size(), height: size(), phi, theta,
+    dark: 1, diffuse: 1.2, mapSamples: 20000, mapBrightness: 6, baseColor: rgb('--g-base'),
+    markerColor: [1, 1, 1], glowColor: rgb('--g-glow'), markerElevation: 0, markers: markers(),
+  });
+  new ResizeObserver(() => { globe.update({ width: size(), height: size() }); kick(); }).observe(canvas);
+  if (reduce && S.length) show(cur, 'tour'); else kick();
+} catch (err) {
+  stage.classList.add('no-gl');  // without WebGL or the CDN the dateline, the controls and the links still work
+}
+</script>
